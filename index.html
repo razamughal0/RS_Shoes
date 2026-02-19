@@ -1,0 +1,2600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RS Shoes - Premium Footwear</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0a0a0a;
+            --bg-secondary: #141414;
+            --bg-card: #1c1c1c;
+            --fg-primary: #ffffff;
+            --fg-secondary: #a3a3a3;
+            --accent: #ff5722;
+            --accent-hover: #ff7043;
+            --accent-light: rgba(255, 87, 34, 0.15);
+            --success: #00c853;
+            --danger: #ef4444;
+            --warning: #ffc107;
+            --info: #2196f3;
+            --border: #2a2a2a;
+            --heart: #e91e63;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--bg-primary);
+            color: var(--fg-primary);
+            overflow-x: hidden;
+        }
+
+        .font-display {
+            font-family: 'Bebas Neue', cursive;
+            letter-spacing: 0.04em;
+        }
+
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: var(--bg-secondary); }
+        ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 3px; }
+
+        .bg-pattern {
+            background-image: 
+                radial-gradient(circle at 15% 50%, rgba(255, 87, 34, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 85% 30%, rgba(255, 87, 34, 0.05) 0%, transparent 35%);
+            background-attachment: fixed;
+        }
+
+        /* Pages */
+        .page { display: none; opacity: 0; }
+        .page.active {
+            display: block;
+            animation: pageIn 0.5s ease forwards;
+        }
+        @keyframes pageIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Animations */
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(-5deg); }
+            50% { transform: translateY(-15px) rotate(-5deg); }
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .animate-fade-up { animation: fadeUp 0.6s ease forwards; }
+        .animate-float { animation: float 5s ease-in-out infinite; }
+        .stagger-1 { animation-delay: 0.1s; opacity: 0; }
+        .stagger-2 { animation-delay: 0.2s; opacity: 0; }
+        .stagger-3 { animation-delay: 0.3s; opacity: 0; }
+        .stagger-4 { animation-delay: 0.4s; opacity: 0; }
+
+        /* Product Card */
+        .product-card {
+            background: var(--bg-card);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+        }
+        .product-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--accent);
+            box-shadow: 0 25px 50px rgba(255, 87, 34, 0.15);
+        }
+        .product-card .product-img {
+            transition: transform 0.6s ease;
+        }
+        .product-card:hover .product-img {
+            transform: scale(1.1) rotate(3deg);
+        }
+
+        /* Buttons */
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent) 0%, #ff7043 100%);
+            color: white;
+            padding: 14px 32px;
+            border-radius: 50px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+        .btn-primary:hover::before { left: 100%; }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 35px rgba(255, 87, 34, 0.4);
+        }
+        .btn-primary:active { transform: scale(0.98); }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--fg-primary);
+            padding: 14px 32px;
+            border-radius: 50px;
+            font-weight: 600;
+            border: 2px solid var(--border);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .btn-outline:hover {
+            border-color: var(--accent);
+            background: var(--accent-light);
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 10px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .btn-danger:hover { background: #dc2626; }
+
+        .btn-success {
+            background: var(--success);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 10px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .btn-success:hover { background: #00b248; }
+
+        .btn-warning {
+            background: var(--warning);
+            color: black;
+            padding: 10px 20px;
+            border-radius: 10px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-sm {
+            padding: 8px 16px;
+            font-size: 14px;
+            border-radius: 8px;
+        }
+
+        /* Inputs */
+        .form-input {
+            width: 100%;
+            background: var(--bg-secondary);
+            border: 2px solid var(--border);
+            border-radius: 14px;
+            padding: 16px 20px;
+            color: var(--fg-primary);
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+        .form-input:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 4px var(--accent-light);
+        }
+        .form-input::placeholder { color: var(--fg-secondary); }
+
+        /* Navbar */
+        .navbar {
+            background: rgba(10, 10, 10, 0.85);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            transition: all 0.3s ease;
+        }
+        .navbar.scrolled {
+            background: rgba(10, 10, 10, 0.98);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+        }
+        .nav-link {
+            position: relative;
+            color: var(--fg-secondary);
+            padding: 8px 0;
+            transition: color 0.3s;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0;
+            width: 0; height: 2px;
+            background: var(--accent);
+            transition: width 0.3s;
+        }
+        .nav-link:hover, .nav-link.active { color: var(--fg-primary); }
+        .nav-link:hover::after, .nav-link.active::after { width: 100%; }
+
+        /* Badges */
+        .badge {
+            position: absolute;
+            top: -6px; right: -6px;
+            background: var(--accent);
+            color: white;
+            font-size: 11px;
+            font-weight: 700;
+            min-width: 20px; height: 20px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 5px;
+        }
+
+        /* Heart Animation */
+        .heart-btn {
+            transition: all 0.3s ease;
+        }
+        .heart-btn.active svg {
+            fill: var(--heart);
+            stroke: var(--heart);
+        }
+        .heart-btn:hover { transform: scale(1.2); }
+        .heart-btn:active { transform: scale(0.9); }
+
+        /* Modal Overlay */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(10px);
+            z-index: 9998;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* Modal Content */
+        .modal-content {
+            position: fixed;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%) scale(0.9);
+            width: 90%; max-width: 500px;
+            max-height: 90vh;
+            overflow-y: auto;
+            background: var(--bg-card);
+            border-radius: 24px;
+            padding: 32px;
+            z-index: 9999;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 1px solid var(--border);
+        }
+        .modal-content.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        /* Large Modal */
+        .modal-large {
+            max-width: 700px;
+        }
+
+        /* Cart Sidebar */
+        .cart-sidebar {
+            position: fixed;
+            top: 0; right: 0;
+            width: 100%; max-width: 450px;
+            height: 100vh;
+            background: var(--bg-secondary);
+            z-index: 9999;
+            transform: translateX(100%);
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            display: flex;
+            flex-direction: column;
+        }
+        .cart-sidebar.active { transform: translateX(0); }
+
+        /* Quantity Controls */
+        .qty-control {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: var(--bg-primary);
+            border-radius: 12px;
+            padding: 6px;
+        }
+        .qty-btn {
+            width: 32px; height: 32px;
+            border-radius: 8px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            color: var(--fg-primary);
+            font-size: 18px;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .qty-btn:hover {
+            background: var(--accent);
+            border-color: var(--accent);
+        }
+
+        /* Size Selector */
+        .size-btn {
+            min-width: 50px; height: 50px;
+            border-radius: 12px;
+            background: var(--bg-secondary);
+            border: 2px solid var(--border);
+            color: var(--fg-primary);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .size-btn:hover { border-color: var(--accent); }
+        .size-btn.selected {
+            background: var(--accent);
+            border-color: var(--accent);
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 30px; left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: var(--bg-card);
+            border: 1px solid var(--accent);
+            border-radius: 16px;
+            padding: 16px 28px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            z-index: 10000;
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+        }
+        .toast.show { transform: translateX(-50%) translateY(0); }
+
+        /* Price Tag */
+        .price-tag {
+            background: linear-gradient(135deg, var(--accent) 0%, #ff8a50 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Payment Cards */
+        .payment-card {
+            background: var(--bg-card);
+            border: 2px solid var(--border);
+            border-radius: 16px;
+            padding: 16px 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .payment-card:hover { border-color: var(--accent); }
+        .payment-card.selected {
+            border-color: var(--accent);
+            background: var(--accent-light);
+        }
+
+        /* Reveal Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Rating Stars */
+        .star { color: #ffc107; }
+        .star-empty { color: var(--border); }
+
+        /* Mobile Menu */
+        .mobile-menu {
+            position: fixed;
+            inset: 0;
+            background: var(--bg-primary);
+            z-index: 9997;
+            transform: translateX(-100%);
+            transition: transform 0.4s ease;
+        }
+        .mobile-menu.active { transform: translateX(0); }
+
+        /* Admin Tabs */
+        .admin-tab {
+            padding: 12px 24px;
+            border-radius: 12px;
+            background: transparent;
+            color: var(--fg-secondary);
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+        .admin-tab:hover {
+            background: var(--bg-secondary);
+        }
+        .admin-tab.active {
+            background: var(--accent);
+            color: white;
+        }
+
+        /* Admin Table */
+        .admin-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .admin-table th {
+            text-align: left;
+            padding: 16px;
+            background: var(--bg-secondary);
+            font-weight: 600;
+            border-bottom: 2px solid var(--border);
+            white-space: nowrap;
+        }
+        .admin-table td {
+            padding: 16px;
+            border-bottom: 1px solid var(--border);
+            vertical-align: middle;
+        }
+        .admin-table tr:hover td {
+            background: var(--bg-secondary);
+        }
+
+        /* Status Badges */
+        .status-badge {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        .status-pending { background: rgba(255, 193, 7, 0.2); color: #ffc107; }
+        .status-processing { background: rgba(33, 150, 243, 0.2); color: #2196f3; }
+        .status-shipped { background: rgba(156, 39, 176, 0.2); color: #9c27b0; }
+        .status-delivered { background: rgba(0, 200, 83, 0.2); color: #00c853; }
+        .status-cancelled { background: rgba(239, 68, 68, 0.2); color: #ef4444; }
+
+        /* Stock Badge */
+        .stock-low { color: var(--warning); }
+        .stock-out { color: var(--danger); }
+        .stock-ok { color: var(--success); }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-pattern">
+    <!-- Navbar -->
+    <nav class="navbar fixed w-full top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <a href="#" onclick="navigate('home')" class="flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-orange-500 to-red-600 flex items-center justify-center shadow-lg shadow-orange-500/20">
+                        <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M21.887 15.356A9.001 9.001 0 0015 3a9 9 0 00-9 9c0 4.28 2.989 7.847 6.995 8.745l.005-.005a9.012 9.012 0 008.887-5.384zM15 5a7 7 0 015.436 11.436L15 11V5zm-2 .001v5.585l-4.313 4.313A7 7 0 0113 5.001z"/>
+                        </svg>
+                    </div>
+                    <span class="font-display text-2xl tracking-wide">RS SHOES</span>
+                </a>
+
+                <div class="hidden md:flex items-center gap-8">
+                    <a href="#" onclick="navigate('home')" class="nav-link active" data-nav="home">Home</a>
+                    <a href="#" onclick="navigate('shop')" class="nav-link" data-nav="shop">Shop</a>
+                    <a href="#" onclick="navigate('about')" class="nav-link" data-nav="about">About</a>
+                    <a href="#" onclick="navigate('contact')" class="nav-link" data-nav="contact">Contact</a>
+                </div>
+
+                <div class="flex items-center gap-2">
+                    <button onclick="toggleSearch()" class="p-3 rounded-full hover:bg-white/5 transition-colors" aria-label="Search">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                        </svg>
+                    </button>
+
+                    <button onclick="navigate('wishlist')" class="p-3 rounded-full hover:bg-white/5 transition-colors relative" aria-label="Wishlist">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                        </svg>
+                        <span id="wishlist-badge" class="badge hidden">0</span>
+                    </button>
+
+                    <button onclick="navigate('login')" class="p-3 rounded-full hover:bg-white/5 transition-colors hidden sm:block" aria-label="Account">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+                        </svg>
+                    </button>
+
+                    <button onclick="openCart()" class="p-3 rounded-full hover:bg-white/5 transition-colors relative" aria-label="Cart">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+                        </svg>
+                        <span id="cart-badge" class="badge hidden">0</span>
+                    </button>
+
+                    <button onclick="toggleMobileMenu()" class="md:hidden p-3 rounded-full hover:bg-white/5 transition-colors" aria-label="Menu">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="mobile-menu">
+        <div class="p-6 h-full flex flex-col">
+            <div class="flex justify-between items-center mb-12">
+                <span class="font-display text-2xl">RS SHOES</span>
+                <button onclick="toggleMobileMenu()" class="p-2">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+            <nav class="flex flex-col gap-6 text-2xl font-display">
+                <a href="#" onclick="navigate('home'); toggleMobileMenu();">Home</a>
+                <a href="#" onclick="navigate('shop'); toggleMobileMenu();">Shop</a>
+                <a href="#" onclick="navigate('wishlist'); toggleMobileMenu();">Wishlist</a>
+                <a href="#" onclick="navigate('about'); toggleMobileMenu();">About</a>
+                <a href="#" onclick="navigate('contact'); toggleMobileMenu();">Contact</a>
+                <a href="#" onclick="navigate('login'); toggleMobileMenu();">Login</a>
+            </nav>
+        </div>
+    </div>
+
+    <!-- Search Modal -->
+    <div id="search-overlay" class="modal-overlay" onclick="toggleSearch()"></div>
+    <div id="search-modal" class="modal-content">
+        <div class="relative">
+            <input type="text" id="search-input" class="form-input pl-14 text-lg" placeholder="Search for shoes..." oninput="handleSearch(this.value)">
+            <svg class="w-6 h-6 absolute left-5 top-1/2 -translate-y-1/2 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+            </svg>
+        </div>
+        <div id="search-results" class="mt-6 max-h-80 overflow-y-auto"></div>
+    </div>
+
+    <!-- Cart Sidebar -->
+    <div id="cart-overlay" class="modal-overlay" onclick="closeCart()"></div>
+    <div id="cart-sidebar" class="cart-sidebar">
+        <div class="p-6 border-b border-gray-800 flex items-center justify-between">
+            <h2 class="font-display text-2xl">YOUR CART</h2>
+            <button onclick="closeCart()" class="p-2 rounded-full hover:bg-white/5">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+            </button>
+        </div>
+        <div id="cart-items" class="flex-1 overflow-y-auto p-6"></div>
+        <div id="cart-footer" class="p-6 border-t border-gray-800"></div>
+    </div>
+
+    <!-- Order Confirmation Modal -->
+    <div id="order-modal-overlay" class="modal-overlay"></div>
+    <div id="order-modal" class="modal-content modal-large">
+        <div class="text-center">
+            <div class="w-20 h-20 rounded-full bg-green-500/20 flex items-center justify-center mx-auto mb-6">
+                <svg class="w-10 h-10 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                </svg>
+            </div>
+            <h2 class="font-display text-3xl mb-4">ORDER CONFIRMED</h2>
+            <p class="text-gray-400 mb-6">Your order has been placed successfully!</p>
+            
+            <div class="bg-gray-800/50 rounded-xl p-6 text-left mb-6">
+                <h3 class="font-semibold mb-4 flex items-center gap-2">
+                    <svg class="w-5 h-5 text-orange-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                    </svg>
+                    Email Confirmation Sent
+                </h3>
+                <p class="text-gray-400 text-sm mb-3">A confirmation email has been sent to:</p>
+                <p id="order-email" class="text-orange-400 font-medium mb-4">user@example.com</p>
+                <div class="border-t border-gray-700 pt-4 mt-4">
+                    <p class="text-sm text-gray-300"><strong>Order ID:</strong> <span id="order-id">#RS12345</span></p>
+                    <p class="text-sm text-gray-300 mt-2"><strong>Estimated Delivery:</strong> 3-5 Business Days</p>
+                </div>
+            </div>
+            
+            <div class="bg-orange-500/10 border border-orange-500/30 rounded-xl p-4 mb-6">
+                <p class="text-sm text-orange-300">You will receive shipping updates on your email. Thank you for shopping with RS Shoes!</p>
+            </div>
+            
+            <button onclick="closeOrderModal()" class="btn-primary w-full">Continue Shopping</button>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast" class="toast">
+        <svg class="w-6 h-6 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+        </svg>
+        <span id="toast-msg">Added to cart!</span>
+    </div>
+
+    <!-- Main Content -->
+    <main class="pt-20">
+        <!-- HOME PAGE -->
+        <div id="page-home" class="page active">
+            <section class="min-h-[90vh] flex items-center relative overflow-hidden">
+                <div class="absolute top-32 left-20 w-96 h-96 bg-orange-500/10 rounded-full blur-3xl"></div>
+                <div class="absolute bottom-0 right-0 w-80 h-80 bg-red-500/10 rounded-full blur-3xl"></div>
+
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 w-full">
+                    <div class="grid lg:grid-cols-2 gap-12 items-center">
+                        <div class="space-y-8 z-10">
+                            <div class="animate-fade-up">
+                                <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 text-sm text-orange-400">
+                                    <span class="w-2 h-2 rounded-full bg-orange-400 animate-pulse"></span>
+                                    New Collection 2024
+                                </span>
+                            </div>
+                            <h1 class="font-display text-6xl sm:text-7xl lg:text-8xl leading-none animate-fade-up stagger-1">
+                                STEP INTO<br><span class="price-tag">GREATNESS</span>
+                            </h1>
+                            <p class="text-lg text-gray-400 max-w-lg animate-fade-up stagger-2">
+                                Premium footwear crafted for those who refuse to compromise on style and comfort.
+                            </p>
+                            <div class="flex flex-wrap gap-4 animate-fade-up stagger-3">
+                                <button onclick="navigate('shop')" class="btn-primary flex items-center gap-2">
+                                    Shop Now
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                                    </svg>
+                                </button>
+                                <button onclick="navigate('about')" class="btn-outline">Learn More</button>
+                            </div>
+                        </div>
+                        <div class="relative hidden lg:block animate-fade-up stagger-2">
+                            <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=800" alt="Hero Shoe" class="w-full max-w-lg mx-auto animate-float drop-shadow-2xl" style="filter: drop-shadow(0 50px 80px rgba(255, 87, 34, 0.25));">
+                            <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 border border-orange-500/20 rounded-full"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="py-16">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center mb-12 reveal">
+                        <h2 class="font-display text-4xl sm:text-5xl mb-3">SHOP BY CATEGORY</h2>
+                        <p class="text-gray-400">Find your perfect pair</p>
+                    </div>
+                    <div class="flex flex-wrap justify-center gap-3 reveal" id="home-categories"></div>
+                </div>
+            </section>
+
+            <section class="py-10">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="flex justify-between items-end mb-10">
+                        <div class="reveal">
+                            <h2 class="font-display text-4xl sm:text-5xl mb-2">FEATURED SHOES</h2>
+                            <p class="text-gray-400">Handpicked for you</p>
+                        </div>
+                        <button onclick="navigate('shop')" class="hidden sm:flex items-center gap-2 text-orange-400 hover:text-orange-300 transition-colors reveal">
+                            View All <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                        </button>
+                    </div>
+                    <div id="featured-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+                </div>
+            </section>
+        </div>
+
+        <!-- SHOP PAGE -->
+        <div id="page-shop" class="page">
+            <section class="py-10">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="mb-10 reveal">
+                        <h1 class="font-display text-5xl sm:text-6xl mb-3">OUR COLLECTION</h1>
+                        <p class="text-gray-400">Explore premium footwear</p>
+                    </div>
+                    <div class="flex flex-wrap gap-3 mb-8 reveal" id="shop-categories"></div>
+                    <div id="shop-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"></div>
+                    <div id="no-products" class="hidden text-center py-20">
+                        <svg class="w-20 h-20 mx-auto text-gray-700 mb-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        <h2 class="font-display text-3xl mb-4">NO PRODUCTS AVAILABLE</h2>
+                        <p class="text-gray-400">Check back later for new arrivals!</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- PRODUCT PAGE -->
+        <div id="page-product" class="page">
+            <section class="py-10">
+                <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <button onclick="navigate('shop')" class="flex items-center gap-2 text-gray-400 hover:text-white mb-8 transition-colors">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+                        Back to Shop
+                    </button>
+                    <div id="product-detail" class="grid lg:grid-cols-2 gap-12"></div>
+                </div>
+            </section>
+        </div>
+
+        <!-- WISHLIST PAGE -->
+        <div id="page-wishlist" class="page">
+            <section class="py-10">
+                <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="mb-10 reveal">
+                        <h1 class="font-display text-5xl sm:text-6xl mb-3">MY WISHLIST</h1>
+                        <p class="text-gray-400">Your saved favorites</p>
+                    </div>
+                    <div id="wishlist-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+                    <div id="wishlist-empty" class="text-center py-20 hidden">
+                        <svg class="w-24 h-24 mx-auto text-gray-700 mb-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+                        <h2 class="font-display text-3xl mb-4">NO FAVORITES YET</h2>
+                        <p class="text-gray-400 mb-8">Start adding shoes to your wishlist!</p>
+                        <button onclick="navigate('shop')" class="btn-primary">Browse Shop</button>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- CHECKOUT PAGE -->
+        <div id="page-checkout" class="page">
+            <section class="py-10">
+                <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <h1 class="font-display text-5xl sm:text-6xl mb-10 reveal">CHECKOUT</h1>
+                    <div class="grid lg:grid-cols-5 gap-12">
+                        <div class="lg:col-span-3">
+                            <form id="checkout-form" class="space-y-8">
+                                <div class="reveal">
+                                    <h2 class="font-display text-xl mb-6">CONTACT INFO</h2>
+                                    <div class="grid sm:grid-cols-2 gap-4">
+                                        <div>
+                                            <label class="block text-sm text-gray-400 mb-2">First Name *</label>
+                                            <input type="text" name="firstName" class="form-input" required>
+                                        </div>
+                                        <div>
+                                            <label class="block text-sm text-gray-400 mb-2">Last Name *</label>
+                                            <input type="text" name="lastName" class="form-input" required>
+                                        </div>
+                                        <div>
+                                            <label class="block text-sm text-gray-400 mb-2">Email *</label>
+                                            <input type="email" name="email" class="form-input" required>
+                                        </div>
+                                        <div>
+                                            <label class="block text-sm text-gray-400 mb-2">Phone *</label>
+                                            <input type="tel" name="phone" class="form-input" required>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="reveal">
+                                    <h2 class="font-display text-xl mb-6">SHIPPING ADDRESS</h2>
+                                    <div class="space-y-4">
+                                        <div>
+                                            <label class="block text-sm text-gray-400 mb-2">Address *</label>
+                                            <input type="text" name="address" class="form-input" required>
+                                        </div>
+                                        <div class="grid sm:grid-cols-3 gap-4">
+                                            <div>
+                                                <label class="block text-sm text-gray-400 mb-2">City *</label>
+                                                <input type="text" name="city" class="form-input" required>
+                                            </div>
+                                            <div>
+                                                <label class="block text-sm text-gray-400 mb-2">State *</label>
+                                                <input type="text" name="state" class="form-input" required>
+                                            </div>
+                                            <div>
+                                                <label class="block text-sm text-gray-400 mb-2">PIN Code *</label>
+                                                <input type="text" name="pincode" class="form-input" required>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="reveal">
+                                    <h2 class="font-display text-xl mb-6">PAYMENT METHOD</h2>
+                                    <div class="grid sm:grid-cols-2 gap-4" id="payment-methods">
+                                        <label class="payment-card selected flex items-center gap-4">
+                                            <input type="radio" name="payment" value="cod" checked class="hidden">
+                                            <div class="w-12 h-12 rounded-xl bg-green-500/10 flex items-center justify-center">
+                                                <svg class="w-6 h-6 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+                                            </div>
+                                            <div>
+                                                <div class="font-semibold">Cash on Delivery</div>
+                                                <div class="text-xs text-gray-400">Pay when you receive</div>
+                                            </div>
+                                        </label>
+                                        <label class="payment-card flex items-center gap-4">
+                                            <input type="radio" name="payment" value="jazzcash" class="hidden">
+                                            <div class="w-12 h-12 rounded-xl bg-red-500/10 flex items-center justify-center">
+                                                <span class="text-red-400 font-bold text-sm">JC</span>
+                                            </div>
+                                            <div>
+                                                <div class="font-semibold">JazzCash</div>
+                                                <div class="text-xs text-gray-400">Mobile wallet</div>
+                                            </div>
+                                        </label>
+                                        <label class="payment-card flex items-center gap-4">
+                                            <input type="radio" name="payment" value="easypaisa" class="hidden">
+                                            <div class="w-12 h-12 rounded-xl bg-green-500/10 flex items-center justify-center">
+                                                <span class="text-green-400 font-bold text-sm">EP</span>
+                                            </div>
+                                            <div>
+                                                <div class="font-semibold">EasyPaisa</div>
+                                                <div class="text-xs text-gray-400">Mobile wallet</div>
+                                            </div>
+                                        </label>
+                                        <label class="payment-card flex items-center gap-4">
+                                            <input type="radio" name="payment" value="nayapay" class="hidden">
+                                            <div class="w-12 h-12 rounded-xl bg-purple-500/10 flex items-center justify-center">
+                                                <span class="text-purple-400 font-bold text-sm">NP</span>
+                                            </div>
+                                            <div>
+                                                <div class="font-semibold">NayaPay</div>
+                                                <div class="text-xs text-gray-400">Digital banking</div>
+                                            </div>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <button type="submit" class="btn-primary w-full text-lg py-4">Place Order</button>
+                            </form>
+                        </div>
+
+                        <div class="lg:col-span-2">
+                            <div id="checkout-summary" class="sticky top-28 bg-gray-900/50 rounded-2xl p-6 border border-gray-800"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- LOGIN PAGE -->
+        <div id="page-login" class="page">
+            <section class="min-h-[80vh] flex items-center justify-center py-20">
+                <div class="w-full max-w-md px-4">
+                    <div class="text-center mb-10 reveal">
+                        <h1 class="font-display text-5xl mb-3">WELCOME BACK</h1>
+                        <p class="text-gray-400">Sign in to continue</p>
+                    </div>
+                    <form id="login-form" class="space-y-5 reveal">
+                        <div>
+                            <label class="block text-sm text-gray-400 mb-2">Email</label>
+                            <input type="email" name="email" class="form-input" placeholder="you@example.com" required>
+                        </div>
+                        <div>
+                            <label class="block text-sm text-gray-400 mb-2">Password</label>
+                            <input type="password" name="password" class="form-input" placeholder="Enter password" required>
+                        </div>
+                        <button type="submit" class="btn-primary w-full">Sign In</button>
+                    </form>
+                    <p class="text-center mt-8 text-gray-400 reveal">
+                        Don't have an account? <a href="#" onclick="navigate('signup')" class="text-orange-400 hover:text-orange-300">Sign up</a>
+                    </p>
+                    <!-- Admin login entry hidden from normal users -->
+                </div>
+            </section>
+        </div>
+
+        <!-- SIGNUP PAGE -->
+        <div id="page-signup" class="page">
+            <section class="min-h-[80vh] flex items-center justify-center py-20">
+                <div class="w-full max-w-md px-4">
+                    <div class="text-center mb-10 reveal">
+                        <h1 class="font-display text-5xl mb-3">CREATE ACCOUNT</h1>
+                        <p class="text-gray-400">Join RS Shoes today</p>
+                    </div>
+                    <form id="signup-form" class="space-y-5 reveal">
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm text-gray-400 mb-2">First Name</label>
+                                <input type="text" name="firstName" class="form-input" required>
+                            </div>
+                            <div>
+                                <label class="block text-sm text-gray-400 mb-2">Last Name</label>
+                                <input type="text" name="lastName" class="form-input" required>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm text-gray-400 mb-2">Email</label>
+                            <input type="email" name="email" class="form-input" required>
+                        </div>
+                        <div>
+                            <label class="block text-sm text-gray-400 mb-2">Password</label>
+                            <input type="password" name="password" class="form-input" placeholder="Min 8 characters" required minlength="8">
+                        </div>
+                        <div>
+                            <label class="block text-sm text-gray-400 mb-2">Confirm Password</label>
+                            <input type="password" name="confirmPassword" class="form-input" required>
+                        </div>
+                        <button type="submit" class="btn-primary w-full">Create Account</button>
+                    </form>
+                    <p class="text-center mt-8 text-gray-400 reveal">
+                        Already have an account? <a href="#" onclick="navigate('login')" class="text-orange-400 hover:text-orange-300">Sign in</a>
+                    </p>
+                </div>
+            </section>
+        </div>
+
+        <!-- ADMIN LOGIN PAGE -->
+        <div id="page-admin-login" class="page">
+            <section class="min-h-[80vh] flex items-center justify-center py-20">
+                <div class="w-full max-w-md px-4">
+                    <div class="text-center mb-10 reveal">
+                        <div class="w-20 h-20 rounded-2xl bg-gradient-to-br from-orange-500 to-red-600 flex items-center justify-center mx-auto mb-6">
+                            <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                            </svg>
+                        </div>
+                        <h1 class="font-display text-5xl mb-3">ADMIN PANEL</h1>
+                        <p class="text-gray-400">Secure access required</p>
+                    </div>
+                    <form id="admin-login-form" class="space-y-5 reveal">
+                        <div>
+                            <label class="block text-sm text-gray-400 mb-2">Admin Password</label>
+                            <input type="password" name="password" class="form-input" placeholder="Enter admin password" required>
+                        </div>
+                        <p id="admin-error" class="text-red-400 text-sm hidden">Invalid password.</p>
+                        <button type="submit" class="btn-primary w-full">Access Admin Panel</button>
+                    </form>
+
+                </div>
+            </section>
+        </div>
+
+        <!-- ADMIN PANEL PAGE -->
+        <div id="page-admin" class="page">
+            <section class="py-10">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-10 reveal">
+                        <div>
+                            <h1 class="font-display text-4xl sm:text-5xl mb-2">ADMIN DASHBOARD</h1>
+                            <p class="text-gray-400">Manage your store</p>
+                        </div>
+                        <div class="flex gap-3">
+                            <button onclick="openAddProductModal()" class="btn-primary flex items-center gap-2">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/></svg>
+                                Add Product
+                            </button>
+                            <button onclick="logoutAdmin()" class="btn-outline">Logout</button>
+                        </div>
+                    </div>
+
+                    <!-- Admin Tabs -->
+                    <div class="flex flex-wrap gap-2 mb-8 bg-gray-900/50 p-2 rounded-xl reveal">
+                        <button onclick="switchAdminTab('products')" class="admin-tab active" data-tab="products">Products</button>
+                        <button onclick="switchAdminTab('orders')" class="admin-tab" data-tab="orders">
+                            Orders
+                            <span id="orders-count" class="ml-2 px-2 py-0.5 bg-orange-500 rounded-full text-xs">0</span>
+                        </button>
+                        <button onclick="switchAdminTab('messages')" class="admin-tab" data-tab="messages">
+                            Messages
+                            <span id="messages-count" class="ml-2 px-2 py-0.5 bg-orange-500 rounded-full text-xs">0</span>
+                        </button>
+                    </div>
+
+                    <!-- Stats Cards -->
+                    <div class="grid sm:grid-cols-4 gap-6 mb-10">
+                        <div class="bg-gray-900/50 rounded-2xl p-6 border border-gray-800 reveal">
+                            <div class="text-gray-400 text-sm mb-2">Total Products</div>
+                            <div id="stat-products" class="font-display text-4xl price-tag">0</div>
+                        </div>
+                        <div class="bg-gray-900/50 rounded-2xl p-6 border border-gray-800 reveal">
+                            <div class="text-gray-400 text-sm mb-2">Total Orders</div>
+                            <div id="stat-orders" class="font-display text-4xl text-green-400">0</div>
+                        </div>
+                        <div class="bg-gray-900/50 rounded-2xl p-6 border border-gray-800 reveal">
+                            <div class="text-gray-400 text-sm mb-2">Revenue</div>
+                            <div id="stat-revenue" class="font-display text-4xl text-blue-400">Rs. 0</div>
+                        </div>
+                        <div class="bg-gray-900/50 rounded-2xl p-6 border border-gray-800 reveal">
+                            <div class="text-gray-400 text-sm mb-2">Messages</div>
+                            <div id="stat-messages" class="font-display text-4xl text-purple-400">0</div>
+                        </div>
+                    </div>
+
+                    <!-- Products Tab -->
+                    <div id="tab-products" class="admin-tab-content">
+                        <div class="bg-gray-900/50 rounded-2xl border border-gray-800 overflow-hidden reveal">
+                            <div class="overflow-x-auto">
+                                <table class="admin-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Image</th>
+                                            <th>Name</th>
+                                            <th>Category</th>
+                                            <th>Price</th>
+                                            <th>Stock</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="admin-products-table"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Orders Tab -->
+                    <div id="tab-orders" class="admin-tab-content hidden">
+                        <div class="bg-gray-900/50 rounded-2xl border border-gray-800 overflow-hidden reveal">
+                            <div class="overflow-x-auto">
+                                <table class="admin-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Order ID</th>
+                                            <th>Customer</th>
+                                            <th>Email</th>
+                                            <th>Items</th>
+                                            <th>Total</th>
+                                            <th>Status</th>
+                                            <th>Date</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="admin-orders-table"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Messages Tab -->
+                    <div id="tab-messages" class="admin-tab-content hidden">
+                        <div class="bg-gray-900/50 rounded-2xl border border-gray-800 p-6 reveal">
+                            <div id="admin-messages-list" class="space-y-4"></div>
+                            <div id="no-messages" class="text-center py-12 hidden">
+                                <svg class="w-16 h-16 mx-auto text-gray-700 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                                <p class="text-gray-500">No messages yet</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ABOUT PAGE -->
+        <div id="page-about" class="page">
+            <section class="py-10">
+                <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center mb-16 reveal">
+                        <h1 class="font-display text-5xl sm:text-6xl mb-4">ABOUT RS SHOES</h1>
+                        <p class="text-gray-400 text-lg">Crafting Excellence Since 2010</p>
+                    </div>
+                    <img src="https://images.unsplash.com/photo-1556906781-9a412961c28c?w=800" alt="Store" class="w-full rounded-2xl mb-12 reveal">
+                    <div class="space-y-6 text-gray-300 text-lg leading-relaxed reveal">
+                        <p>RS Shoes was founded with a simple mission: to provide premium quality footwear that doesn't compromise on style or comfort.</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- CONTACT PAGE -->
+        <div id="page-contact" class="page">
+            <section class="py-10">
+                <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center mb-16 reveal">
+                        <h1 class="font-display text-5xl sm:text-6xl mb-4">CONTACT US</h1>
+                        <p class="text-gray-400 text-lg">We'd love to hear from you</p>
+                    </div>
+                    <div class="grid lg:grid-cols-2 gap-12">
+                        <form id="contact-form" class="space-y-5 reveal">
+                            <div>
+                                <label class="block text-sm text-gray-400 mb-2">Name *</label>
+                                <input type="text" name="name" class="form-input" required>
+                            </div>
+                            <div>
+                                <label class="block text-sm text-gray-400 mb-2">Email *</label>
+                                <input type="email" name="email" class="form-input" required>
+                            </div>
+                            <div>
+                                <label class="block text-sm text-gray-400 mb-2">Subject</label>
+                                <input type="text" name="subject" class="form-input">
+                            </div>
+                            <div>
+                                <label class="block text-sm text-gray-400 mb-2">Message *</label>
+                                <textarea name="message" rows="5" class="form-input resize-none" required></textarea>
+                            </div>
+                            <button type="submit" class="btn-primary w-full">Send Message</button>
+                        </form>
+                        <div class="space-y-6 reveal">
+                            <div>
+                                <h3 class="font-display text-xl mb-2">ADDRESS</h3>
+                                <p class="text-gray-400">123 Fashion Street, Linking Road<br>Bandra West, Mumbai</p>
+                            </div>
+                            <div>
+                                <h3 class="font-display text-xl mb-2">CONTACT</h3>
+                                <p class="text-gray-400">Phone: +91 98765 43210<br>Email: hello@rsshoes.com</p>
+                            </div>
+                            <div>
+                                <h3 class="font-display text-xl mb-2">HOURS</h3>
+                                <p class="text-gray-400">Mon-Sat: 10AM - 9PM<br>Sunday: 11AM - 7PM</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Add/Edit Product Modal -->
+    <div id="product-form-overlay" class="modal-overlay" onclick="closeProductFormModal()"></div>
+    <div id="product-form-modal" class="modal-content">
+        <h2 id="product-form-title" class="font-display text-2xl mb-6">ADD PRODUCT</h2>
+        <form id="product-form" class="space-y-5">
+            <input type="hidden" name="id" value="">
+            <div>
+                <label class="block text-sm text-gray-400 mb-2">Product Name *</label>
+                <input type="text" name="name" class="form-input" required>
+            </div>
+            <div class="grid grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-sm text-gray-400 mb-2">Price (Rs.) *</label>
+                    <input type="number" name="price" class="form-input" required>
+                </div>
+                <div>
+                    <label class="block text-sm text-gray-400 mb-2">Original Price (Rs.)</label>
+                    <input type="number" name="originalPrice" class="form-input">
+                </div>
+            </div>
+            <div class="grid grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-sm text-gray-400 mb-2">Category *</label>
+                    <select name="category" class="form-input" required>
+                        <option value="running">Running</option>
+                        <option value="casual">Casual</option>
+                        <option value="sports">Sports</option>
+                        <option value="formal">Formal</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-sm text-gray-400 mb-2">Stock *</label>
+                    <input type="number" name="stock" class="form-input" required min="0" value="10">
+                </div>
+            </div>
+            <div>
+                <label class="block text-sm text-gray-400 mb-2">Image URL *</label>
+                <input type="url" name="image" class="form-input" placeholder="https://..." required>
+            </div>
+            <div>
+                <label class="block text-sm text-gray-400 mb-2">Description</label>
+                <textarea name="description" rows="3" class="form-input resize-none"></textarea>
+            </div>
+            <div>
+                <label class="block text-sm text-gray-400 mb-2">Sizes (comma separated)</label>
+                <input type="text" name="sizes" class="form-input" placeholder="6, 7, 8, 9, 10">
+            </div>
+            <div>
+                <label class="block text-sm text-gray-400 mb-2">Colors (comma separated)</label>
+                <input type="text" name="colors" class="form-input" placeholder="Red, Black, White">
+            </div>
+            <div class="flex items-center gap-3">
+                <input type="checkbox" name="featured" id="featured-check" class="w-5 h-5 accent-orange-500">
+                <label for="featured-check" class="text-sm text-gray-400">Featured Product</label>
+            </div>
+            <div class="flex gap-4 pt-4">
+                <button type="submit" class="btn-primary flex-1">Save Product</button>
+                <button type="button" onclick="closeProductFormModal()" class="btn-outline flex-1">Cancel</button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-black/50 border-t border-gray-800 mt-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-10">
+                <div>
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-orange-500 to-red-600 flex items-center justify-center">
+                            <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M21.887 15.356A9.001 9.001 0 0015 3a9 9 0 00-9 9c0 4.28 2.989 7.847 6.995 8.745l.005-.005a9.012 9.012 0 008.887-5.384zM15 5a7 7 0 015.436 11.436L15 11V5zm-2 .001v5.585l-4.313 4.313A7 7 0 0113 5.001z"/></svg>
+                        </div>
+                        <span class="font-display text-xl">RS SHOES</span>
+                    </div>
+                    <p class="text-gray-500 text-sm">Premium footwear for every occasion.</p>
+                </div>
+                <div>
+                    <h3 class="font-display text-lg mb-4">LINKS</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" onclick="navigate('home')" class="text-gray-400 hover:text-orange-400 text-sm transition-colors">Home</a></li>
+                        <li><a href="#" onclick="navigate('shop')" class="text-gray-400 hover:text-orange-400 text-sm transition-colors">Shop</a></li>
+                        <li><a href="#" onclick="navigate('about')" class="text-gray-400 hover:text-orange-400 text-sm transition-colors">About</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="font-display text-lg mb-4">SUPPORT</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-orange-400 text-sm transition-colors">FAQ</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-orange-400 text-sm transition-colors">Shipping</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-orange-400 text-sm transition-colors">Returns</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="font-display text-lg mb-4">NEWSLETTER</h3>
+                    <div class="flex gap-2">
+                        <input type="email" placeholder="Email" class="form-input py-3 text-sm flex-1">
+                        <button class="btn-primary py-3 px-4">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-10 pt-6 text-center text-gray-500 text-sm">
+                2024 RS Shoes. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // ============== BACKEND CONFIG ==============
+        // Same-origin backend (Django serves this page), so relative URL is safest.
+        const API_URL = "/api";
+
+        async function apiFetch(path, options = {}) {
+            const res = await fetch(`${API_URL}${path}`, {
+                credentials: "include",
+                ...options,
+            });
+            return res;
+        }
+
+        async function handleContact(formData) {
+            try {
+                const response = await apiFetch("/contact/", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(formData),
+                });
+                const data = await response.json();
+                if (data.success) {
+                    showToast("Message sent!");
+                } else {
+                    showToast(data.message || "Error sending message");
+                }
+            } catch (error) {
+                console.error("Contact error:", error);
+                showToast("Error sending message");
+            }
+        }
+
+        async function handleCheckout(formData, cartItems) {
+            if (!isLoggedIn) {
+                showToast("Please login to checkout!");
+                navigate("login");
+                return;
+            }
+
+            const orderData = {
+                ...formData,
+                items: cartItems,
+                total: cartItems.reduce((s, i) => s + i.price * i.quantity, 0),
+            };
+
+            try {
+                const response = await apiFetch("/place-order/", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(orderData),
+                });
+
+                if (response.status === 401) {
+                    // Backend session expired / not logged in
+                    isLoggedIn = false;
+                    currentUser = null;
+                    sessionStorage.removeItem("rs_logged_in");
+                    sessionStorage.removeItem("rs_user");
+                    showToast("Session expired. Please login again.");
+                    navigate("login");
+                    return;
+                }
+
+                const data = await response.json();
+                if (data.success) {
+                    showToast(`Order placed! Order ID: #${data.order_id}`);
+                    cart = [];
+                    saveCart();
+                    updateBadges();
+                    renderShop();
+                    renderFeatured();
+                    navigate("home");
+                } else {
+                    showToast(data.message || "Error placing order");
+                }
+            } catch (error) {
+                console.error("Checkout error:", error);
+                showToast("Error placing order");
+            }
+        }
+
+        // ============== DEFAULT DATA ==============
+        const defaultProducts = [
+            { id: 1, name: "Air Max Runner Pro", price: 8999, originalPrice: 11999, category: "running", image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500", rating: 4.8, reviews: 234, description: "Experience ultimate comfort with advanced cushioning technology.", sizes: [6, 7, 8, 9, 10, 11], colors: ["Red", "Black", "White"], featured: true, stock: 15 },
+            { id: 2, name: "Urban Street Classic", price: 5499, originalPrice: 6999, category: "casual", image: "https://images.unsplash.com/photo-1549298916-b41d501d3772?w=500", rating: 4.6, reviews: 189, description: "Vintage style with modern comfort for everyday wear.", sizes: [6, 7, 8, 9, 10], colors: ["White", "Navy"], featured: true, stock: 8 },
+            { id: 3, name: "Basketball Elite X", price: 12999, originalPrice: 15999, category: "sports", image: "https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?w=500", rating: 4.9, reviews: 312, description: "Dominate the court with superior ankle support.", sizes: [7, 8, 9, 10, 11, 12], colors: ["Orange", "Black"], featured: true, stock: 12 },
+            { id: 4, name: "Executive Oxford", price: 7999, originalPrice: 9999, category: "formal", image: "https://images.unsplash.com/photo-1614252369475-531eba835eb1?w=500", rating: 4.7, reviews: 156, description: "Premium leather for business and formal occasions.", sizes: [7, 8, 9, 10, 11], colors: ["Brown", "Black"], featured: true, stock: 6 },
+            { id: 5, name: "Marathon Elite", price: 9999, originalPrice: 12999, category: "running", image: "https://images.unsplash.com/photo-1460353581641-37baddab0fa2?w=500", rating: 4.8, reviews: 278, description: "Built for distance with advanced energy return.", sizes: [6, 7, 8, 9, 10, 11, 12], colors: ["Blue", "Black"], featured: false, stock: 20 },
+            { id: 6, name: "Street Glide", price: 4999, originalPrice: 6499, category: "casual", image: "https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?w=500", rating: 4.5, reviews: 145, description: "Effortless style for any casual occasion.", sizes: [6, 7, 8, 9, 10], colors: ["Grey", "White"], featured: false, stock: 0 },
+            { id: 7, name: "Tennis Ace Pro", price: 8499, originalPrice: 10499, category: "sports", image: "https://images.unsplash.com/photo-1551107696-a4b0c5a0d9a2?w=500", rating: 4.6, reviews: 198, description: "Superior lateral support for tennis players.", sizes: [7, 8, 9, 10, 11], colors: ["White", "Blue"], featured: false, stock: 4 },
+            { id: 8, name: "Derby Classic", price: 6999, originalPrice: 8499, category: "formal", image: "https://images.unsplash.com/photo-1533867617858-e7b97e060509?w=500", rating: 4.7, reviews: 167, description: "Timeless elegance meets modern comfort.", sizes: [7, 8, 9, 10, 11], colors: ["Black", "Tan"], featured: false, stock: 10 }
+        ];
+
+        const categories = [
+            { id: "all", name: "All Shoes" },
+            { id: "running", name: "Running" },
+            { id: "casual", name: "Casual" },
+            { id: "sports", name: "Sports" },
+            { id: "formal", name: "Formal" }
+        ];
+
+        // ============== STATE ==============
+        let products = [];
+        let cart = [];
+        let wishlist = [];
+        let orders = [];
+        let messages = [];
+        let currentFilter = "all";
+        let currentProduct = null;
+        let productQty = 1;
+        let isAdmin = false;
+        let isLoggedIn = false;
+        let currentUser = null;
+        let observer = null;
+
+        // ============== INIT ==============
+        document.addEventListener("DOMContentLoaded", () => {
+            products = JSON.parse(localStorage.getItem("rs_products")) || [...defaultProducts];
+            cart = JSON.parse(localStorage.getItem("rs_cart")) || [];
+            wishlist = JSON.parse(localStorage.getItem("rs_wishlist")) || [];
+            orders = JSON.parse(localStorage.getItem("rs_orders")) || [];
+            messages = JSON.parse(localStorage.getItem("rs_messages")) || [];
+            isAdmin = sessionStorage.getItem("rs_admin") === "true";
+            isLoggedIn = sessionStorage.getItem("rs_logged_in") === "true";
+            currentUser = JSON.parse(sessionStorage.getItem("rs_user")) || null;
+            
+            // Check if user needs to login for cart
+            if (!isLoggedIn && cart.length > 0) {
+                cart = [];
+                saveCart();
+                updateBadges();
+            }
+
+            renderCategories();
+            renderFeatured();
+            renderShop();
+            renderWishlist();
+            updateBadges();
+            initObserver();
+            initForms();
+            initPaymentCards();
+            initNavbar();
+            updateAdminStats();
+        });
+
+        // ============== OBSERVER ==============
+        function initObserver() {
+            observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.1 });
+            observeAllElements();
+        }
+
+        function observeAllElements() {
+            if (!observer) return;
+            document.querySelectorAll('.reveal').forEach(el => {
+                if (!el.classList.contains('visible')) {
+                    observer.observe(el);
+                }
+            });
+        }
+
+        // ============== NAVIGATION ==============
+        function navigate(page) {
+            document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+            const target = document.getElementById(`page-${page}`);
+            if (target) target.classList.add("active");
+            document.querySelectorAll(".nav-link").forEach(l => l.classList.remove("active"));
+            document.querySelector(`[data-nav="${page}"]`)?.classList.add("active");
+            window.scrollTo({ top: 0, behavior: "smooth" });
+            if (page === "checkout") {
+                if (!isLoggedIn) {
+                    showToast("Please login to checkout!");
+                    navigate("login");
+                    return;
+                }
+                renderCheckoutSummary();
+            }
+            if (page === "admin") {
+                renderAdminProducts();
+                updateAdminStats();
+            }
+            setTimeout(observeAllElements, 100);
+        }
+
+        function toggleMobileMenu() {
+            document.getElementById("mobile-menu").classList.toggle("active");
+        }
+
+        // ============== SEARCH ==============
+        function toggleSearch() {
+            document.getElementById("search-overlay").classList.toggle("active");
+            document.getElementById("search-modal").classList.toggle("active");
+            if (document.getElementById("search-modal").classList.contains("active")) {
+                document.getElementById("search-input").focus();
+            }
+        }
+
+        function handleSearch(query) {
+            const results = document.getElementById("search-results");
+            if (!query.trim()) {
+                results.innerHTML = '<p class="text-gray-500 text-center py-8">Type to search...</p>';
+                return;
+            }
+            const filtered = products.filter(p => 
+                p.stock > 0 && (
+                    p.name.toLowerCase().includes(query.toLowerCase()) ||
+                    p.category.toLowerCase().includes(query.toLowerCase())
+                )
+            );
+            if (filtered.length === 0) {
+                results.innerHTML = '<p class="text-gray-500 text-center py-8">No products found</p>';
+                return;
+            }
+            results.innerHTML = filtered.map(p => `
+                <div class="flex gap-4 p-3 rounded-xl hover:bg-white/5 cursor-pointer transition-colors" onclick="toggleSearch(); showProduct(${p.id})">
+                    <img src="${p.image}" alt="${p.name}" class="w-16 h-16 object-cover rounded-lg">
+                    <div class="flex-1">
+                        <h4 class="font-medium">${p.name}</h4>
+                        <p class="text-sm text-gray-400">${p.category}</p>
+                        <p class="font-bold price-tag">Rs. ${p.price.toLocaleString()}</p>
+                    </div>
+                </div>
+            `).join("");
+        }
+
+        // ============== CATEGORIES ==============
+        function renderCategories() {
+            const homeCats = document.getElementById("home-categories");
+            const shopCats = document.getElementById("shop-categories");
+            const html = categories.map(c => `
+                <button onclick="filterProducts('${c.id}')" class="cat-btn px-6 py-3 rounded-full border transition-all ${c.id === currentFilter ? 'bg-orange-500 border-orange-500 text-white' : 'border-gray-700 text-gray-400 hover:border-orange-500'}" data-cat="${c.id}">
+                    ${c.name}
+                </button>
+            `).join("");
+            if (homeCats) homeCats.innerHTML = html;
+            if (shopCats) shopCats.innerHTML = html;
+        }
+
+        function filterProducts(cat) {
+            currentFilter = cat;
+            document.querySelectorAll(".cat-btn").forEach(btn => {
+                btn.classList.remove("bg-orange-500", "border-orange-500", "text-white");
+                btn.classList.add("border-gray-700", "text-gray-400");
+                if (btn.dataset.cat === cat) {
+                    btn.classList.add("bg-orange-500", "border-orange-500", "text-white");
+                    btn.classList.remove("border-gray-700", "text-gray-400");
+                }
+            });
+            renderShop();
+        }
+
+        // ============== PRODUCTS ==============
+        function renderFeatured() {
+            const grid = document.getElementById("featured-grid");
+            if (!grid) return;
+            grid.innerHTML = products.filter(p => p.featured && p.stock > 0).map((p, i) => productCard(p, i)).join("");
+            setTimeout(observeAllElements, 50);
+        }
+
+        function renderShop() {
+            const grid = document.getElementById("shop-grid");
+            const noProducts = document.getElementById("no-products");
+            if (!grid) return;
+            
+            const filtered = products.filter(p => 
+                (currentFilter === "all" || p.category === currentFilter) && p.stock > 0
+            );
+            
+            if (filtered.length === 0) {
+                grid.innerHTML = "";
+                if (noProducts) noProducts.classList.remove("hidden");
+            } else {
+                if (noProducts) noProducts.classList.add("hidden");
+                grid.innerHTML = filtered.map((p, i) => productCard(p, i)).join("");
+            }
+            setTimeout(observeAllElements, 50);
+        }
+
+        function productCard(p, i) {
+            const discount = p.originalPrice ? Math.round((1 - p.price / p.originalPrice) * 100) : 0;
+            const inWishlist = wishlist.includes(p.id);
+            return `
+                <div class="product-card reveal stagger-${(i % 4) + 1}">
+                    <div class="relative p-6 bg-gradient-to-br from-gray-800 to-gray-900 overflow-hidden">
+                        ${discount > 0 ? `<span class="absolute top-4 left-4 bg-red-500 text-white text-xs font-bold px-2 py-1 rounded-full z-10">-${discount}%</span>` : ""}
+                        ${p.stock <= 5 && p.stock > 0 ? `<span class="absolute top-4 left-4 bg-yellow-500 text-black text-xs font-bold px-2 py-1 rounded-full z-10">Low Stock</span>` : ""}
+                        <button onclick="event.stopPropagation(); toggleWishlist(${p.id})" class="heart-btn absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-black/50 flex items-center justify-center ${inWishlist ? 'active' : ''}">
+                            <svg class="w-5 h-5" fill="${inWishlist ? 'currentColor' : 'none'}" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                            </svg>
+                        </button>
+                        <img src="${p.image}" alt="${p.name}" class="product-img w-full h-44 object-cover cursor-pointer" onclick="showProduct(${p.id})">
+                    </div>
+                    <div class="p-5">
+                        <div class="flex items-center gap-1 mb-2">
+                            ${stars(p.rating || 4.5)}
+                            <span class="text-xs text-gray-500 ml-1">(${p.reviews || 0})</span>
+                        </div>
+                        <h3 class="font-semibold text-lg mb-1 cursor-pointer hover:text-orange-400 transition-colors" onclick="showProduct(${p.id})">${p.name}</h3>
+                        <p class="text-gray-500 text-sm capitalize mb-3">${p.category}</p>
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <span class="text-xl font-bold price-tag">Rs. ${p.price.toLocaleString()}</span>
+                                ${p.originalPrice && p.originalPrice > p.price ? `<span class="text-sm text-gray-600 line-through ml-2">Rs. ${p.originalPrice.toLocaleString()}</span>` : ""}
+                            </div>
+                            <button onclick="event.stopPropagation(); quickAdd(${p.id})" class="w-11 h-11 rounded-full bg-orange-500 hover:bg-orange-600 flex items-center justify-center transition-colors">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function stars(r) {
+            const full = Math.floor(r);
+            let s = "";
+            for (let i = 0; i < full; i++) s += '<svg class="w-4 h-4 star" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>';
+            for (let i = full; i < 5; i++) s += '<svg class="w-4 h-4 star-empty" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>';
+            return s;
+        }
+
+        // ============== PRODUCT DETAIL ==============
+        function showProduct(id) {
+            currentProduct = products.find(p => p.id === id);
+            if (!currentProduct || currentProduct.stock <= 0) return;
+            productQty = 1;
+
+            const d = currentProduct;
+            const discount = d.originalPrice ? Math.round((1 - d.price / d.originalPrice) * 100) : 0;
+            const inWishlist = wishlist.includes(d.id);
+
+            document.getElementById("product-detail").innerHTML = `
+                <div class="reveal">
+                    <div class="relative bg-gradient-to-br from-gray-800 to-gray-900 rounded-3xl p-10">
+                        ${discount > 0 ? `<span class="absolute top-6 left-6 bg-red-500 text-white text-sm font-bold px-3 py-1 rounded-full">-${discount}%</span>` : ""}
+                        <img src="${d.image}" alt="${d.name}" class="w-full max-w-md mx-auto">
+                    </div>
+                </div>
+                <div class="space-y-6 reveal">
+                    <div>
+                        <p class="text-orange-400 text-sm font-medium uppercase tracking-wider mb-2">${d.category}</p>
+                        <div class="flex items-start justify-between">
+                            <h1 class="font-display text-4xl sm:text-5xl">${d.name}</h1>
+                            <button onclick="toggleWishlist(${d.id})" class="heart-btn p-3 rounded-full bg-gray-800 ${inWishlist ? 'active' : ''}">
+                                <svg class="w-6 h-6" fill="${inWishlist ? 'currentColor' : 'none'}" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                                </svg>
+                            </button>
+                        </div>
+                        <div class="flex items-center gap-2 mt-3">
+                            ${stars(d.rating || 4.5)}
+                            <span class="text-gray-400">(${d.reviews || 0} reviews)</span>
+                        </div>
+                    </div>
+                    <div class="flex items-baseline gap-3">
+                        <span class="text-3xl font-bold price-tag">Rs. ${d.price.toLocaleString()}</span>
+                        ${d.originalPrice && d.originalPrice > d.price ? `<span class="text-xl text-gray-600 line-through">Rs. ${d.originalPrice.toLocaleString()}</span>` : ""}
+                    </div>
+                    <p class="text-gray-400">${d.description || "Premium quality footwear."}</p>
+                    
+                    <div class="flex items-center gap-4 p-4 rounded-xl ${d.stock <= 5 ? 'bg-yellow-500/10 border border-yellow-500/30' : 'bg-green-500/10 border border-green-500/30'}">
+                        <svg class="w-5 h-5 ${d.stock <= 5 ? 'text-yellow-400' : 'text-green-400'}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                        <span class="${d.stock <= 5 ? 'text-yellow-300' : 'text-green-300'}">${d.stock <= 5 ? `Only ${d.stock} left in stock!` : 'In Stock'}</span>
+                    </div>
+                    
+                    <div>
+                        <h3 class="font-display text-lg mb-3">SIZE</h3>
+                        <div class="flex flex-wrap gap-3" id="size-btns">
+                            ${(d.sizes || [6,7,8,9,10]).map((s, i) => `<button class="size-btn ${i === 0 ? 'selected' : ''}" data-size="${s}">${s}</button>`).join("")}
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <h3 class="font-display text-lg mb-3">COLOR</h3>
+                        <div class="flex flex-wrap gap-3" id="color-btns">
+                            ${(d.colors || ["Default"]).map((c, i) => `<button class="px-4 py-2 rounded-lg border-2 ${i === 0 ? 'border-orange-500 bg-orange-500/10' : 'border-gray-700'} text-sm font-medium transition-colors hover:border-orange-500" data-color="${c}">${c}</button>`).join("")}
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <h3 class="font-display text-lg mb-3">QUANTITY</h3>
+                        <div class="qty-control inline-flex">
+                            <button onclick="changeQty(-1)" class="qty-btn">-</button>
+                            <span id="qty-display" class="w-12 text-center font-bold text-lg">1</span>
+                            <button onclick="changeQty(1)" class="qty-btn">+</button>
+                        </div>
+                        <span class="text-gray-500 text-sm ml-4">Max: ${d.stock}</span>
+                    </div>
+                    
+                    <div class="flex gap-4 pt-4">
+                        <button onclick="addToCart()" class="btn-primary flex-1 flex items-center justify-center gap-2">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+                            Add to Cart
+                        </button>
+                        <button onclick="addToCart(); navigate('checkout');" class="btn-outline flex-1">Buy Now</button>
+                    </div>
+                </div>
+            `;
+
+            document.querySelectorAll("#size-btns .size-btn").forEach(btn => {
+                btn.addEventListener("click", function() {
+                    document.querySelectorAll("#size-btns .size-btn").forEach(b => b.classList.remove("selected"));
+                    this.classList.add("selected");
+                });
+            });
+            document.querySelectorAll("#color-btns button").forEach(btn => {
+                btn.addEventListener("click", function() {
+                    document.querySelectorAll("#color-btns button").forEach(b => {
+                        b.classList.remove("border-orange-500", "bg-orange-500/10");
+                        b.classList.add("border-gray-700");
+                    });
+                    this.classList.remove("border-gray-700");
+                    this.classList.add("border-orange-500", "bg-orange-500/10");
+                });
+            });
+
+            navigate("product");
+        }
+
+        function changeQty(delta) {
+            if (!currentProduct) return;
+            productQty = Math.max(1, Math.min(currentProduct.stock, productQty + delta));
+            document.getElementById("qty-display").textContent = productQty;
+        }
+
+        // ============== CART ==============
+        function openCart() {
+            if (!isLoggedIn) {
+                showToast("Please login to view cart!");
+                navigate("login");
+                return;
+            }
+            document.getElementById("cart-overlay").classList.add("active");
+            document.getElementById("cart-sidebar").classList.add("active");
+            renderCartSidebar();
+        }
+
+        function closeCart() {
+            document.getElementById("cart-overlay").classList.remove("active");
+            document.getElementById("cart-sidebar").classList.remove("active");
+        }
+
+        function quickAdd(id) {
+            if (!isLoggedIn) {
+                showToast("Please login to add items to cart!");
+                navigate("login");
+                return;
+            }
+            
+            const p = products.find(x => x.id === id);
+            if (!p || p.stock <= 0) {
+                showToast("Product out of stock!");
+                return;
+            }
+            const item = {
+                id: p.id,
+                name: p.name,
+                price: p.price,
+                image: p.image,
+                size: (p.sizes && p.sizes[0]) || 8,
+                color: (p.colors && p.colors[0]) || "Default",
+                quantity: 1
+            };
+            addCartItem(item);
+            showToast("Added to cart!");
+        }
+
+        function addToCart() {
+            if (!isLoggedIn) {
+                showToast("Please login to add items to cart!");
+                navigate("login");
+                return;
+            }
+            
+            if (!currentProduct || currentProduct.stock <= 0) {
+                showToast("Product out of stock!");
+                return;
+            }
+            const size = document.querySelector("#size-btns .size-btn.selected")?.dataset.size || (currentProduct.sizes && currentProduct.sizes[0]) || 8;
+            const color = document.querySelector("#color-btns button.border-orange-500")?.dataset.color || (currentProduct.colors && currentProduct.colors[0]) || "Default";
+            
+            const item = {
+                id: currentProduct.id,
+                name: currentProduct.name,
+                price: currentProduct.price,
+                image: currentProduct.image,
+                size: size,
+                color: color,
+                quantity: productQty
+            };
+            addCartItem(item);
+            showToast("Added to cart!");
+            productQty = 1;
+        }
+
+        function addCartItem(item) {
+            const product = products.find(p => p.id === item.id);
+            if (!product) return;
+            
+            const idx = cart.findIndex(c => c.id === item.id && c.size === item.size && c.color === item.color);
+            if (idx > -1) {
+                const newQty = cart[idx].quantity + item.quantity;
+                if (newQty > product.stock) {
+                    showToast(`Only ${product.stock} items available!`);
+                    cart[idx].quantity = product.stock;
+                } else {
+                    cart[idx].quantity = newQty;
+                }
+            } else {
+                if (item.quantity > product.stock) {
+                    item.quantity = product.stock;
+                }
+                cart.push(item);
+            }
+            saveCart();
+            updateBadges();
+            renderCartSidebar();
+        }
+
+        function renderCartSidebar() {
+            const items = document.getElementById("cart-items");
+            const footer = document.getElementById("cart-footer");
+
+            if (cart.length === 0) {
+                items.innerHTML = `
+                    <div class="text-center py-16">
+                        <svg class="w-20 h-20 mx-auto text-gray-700 mb-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+                        <p class="text-gray-500 mb-6">Your cart is empty</p>
+                        <button onclick="closeCart(); navigate('shop');" class="btn-primary">Shop Now</button>
+                    </div>
+                `;
+                footer.innerHTML = "";
+                return;
+            }
+
+            items.innerHTML = cart.map((item, i) => {
+                const product = products.find(p => p.id === item.id);
+                const maxStock = product ? product.stock : 10;
+                return `
+                <div class="flex gap-4 mb-6 pb-6 border-b border-gray-800">
+                    <img src="${item.image}" alt="${item.name}" class="w-20 h-20 object-cover rounded-xl">
+                    <div class="flex-1">
+                        <h4 class="font-medium mb-1">${item.name}</h4>
+                        <p class="text-sm text-gray-500 mb-2">Size: ${item.size} | ${item.color}</p>
+                        <p class="font-bold price-tag">Rs. ${item.price.toLocaleString()}</p>
+                    </div>
+                    <div class="flex flex-col items-end justify-between">
+                        <button onclick="removeCartItem(${i})" class="text-gray-500 hover:text-red-400 transition-colors">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                        </button>
+                        <div class="qty-control">
+                            <button onclick="updateCartQty(${i}, -1)" class="qty-btn text-sm">-</button>
+                            <span class="w-8 text-center text-sm font-bold">${item.quantity}</span>
+                            <button onclick="updateCartQty(${i}, 1)" class="qty-btn text-sm">+</button>
+                        </div>
+                    </div>
+                </div>
+            `}).join("");
+
+            const subtotal = cart.reduce((s, i) => s + i.price * i.quantity, 0);
+            const shipping = subtotal >= 2000 ? 0 : 99;
+            const total = subtotal + shipping;
+
+            footer.innerHTML = `
+                <div class="space-y-3 mb-6">
+                    <div class="flex justify-between text-sm">
+                        <span class="text-gray-400">Subtotal</span>
+                        <span>Rs. ${subtotal.toLocaleString()}</span>
+                    </div>
+                    <div class="flex justify-between text-sm">
+                        <span class="text-gray-400">Shipping</span>
+                        <span>${shipping === 0 ? '<span class="text-green-400">FREE</span>' : `Rs. ${shipping}`}</span>
+                    </div>
+                    <div class="flex justify-between font-bold text-lg pt-3 border-t border-gray-700">
+                        <span>Total</span>
+                        <span class="price-tag">Rs. ${total.toLocaleString()}</span>
+                    </div>
+                </div>
+                <button onclick="closeCart(); navigate('checkout');" class="btn-primary w-full">Checkout</button>
+            `;
+        }
+
+        function updateCartQty(idx, delta) {
+            const item = cart[idx];
+            const product = products.find(p => p.id === item.id);
+            const maxStock = product ? product.stock : 10;
+            
+            cart[idx].quantity = Math.max(1, Math.min(maxStock, cart[idx].quantity + delta));
+            saveCart();
+            updateBadges();
+            renderCartSidebar();
+        }
+
+        function removeCartItem(idx) {
+            cart.splice(idx, 1);
+            saveCart();
+            updateBadges();
+            renderCartSidebar();
+        }
+
+        function saveCart() {
+            localStorage.setItem("rs_cart", JSON.stringify(cart));
+        }
+
+        // ============== WISHLIST ==============
+        function toggleWishlist(id) {
+            const idx = wishlist.indexOf(id);
+            if (idx > -1) {
+                wishlist.splice(idx, 1);
+                showToast("Removed from wishlist");
+            } else {
+                wishlist.push(id);
+                showToast("Added to wishlist!");
+            }
+            localStorage.setItem("rs_wishlist", JSON.stringify(wishlist));
+            updateBadges();
+            renderFeatured();
+            renderShop();
+            renderWishlist();
+            if (currentProduct && currentProduct.id === id) showProduct(id);
+        }
+
+        function renderWishlist() {
+            const grid = document.getElementById("wishlist-grid");
+            const empty = document.getElementById("wishlist-empty");
+            if (!grid) return;
+            
+            const items = products.filter(p => wishlist.includes(p.id) && p.stock > 0);
+            
+            if (items.length === 0) {
+                grid.innerHTML = "";
+                if (empty) empty.classList.remove("hidden");
+                return;
+            }
+            
+            if (empty) empty.classList.add("hidden");
+            grid.innerHTML = items.map((p, i) => productCard(p, i)).join("");
+            setTimeout(observeAllElements, 50);
+        }
+
+        // ============== CHECKOUT ==============
+        function renderCheckoutSummary() {
+            const el = document.getElementById("checkout-summary");
+            if (!el) return;
+            
+            if (cart.length === 0) {
+                el.innerHTML = '<p class="text-gray-500">Cart is empty</p>';
+                return;
+            }
+            const subtotal = cart.reduce((s, i) => s + i.price * i.quantity, 0);
+            const shipping = subtotal >= 2000 ? 0 : 99;
+            const total = subtotal + shipping;
+
+            el.innerHTML = `
+                <h3 class="font-display text-xl mb-6">ORDER SUMMARY</h3>
+                <div class="space-y-4 mb-6 max-h-64 overflow-y-auto">
+                    ${cart.map(i => `
+                        <div class="flex gap-3">
+                            <img src="${i.image}" alt="${i.name}" class="w-14 h-14 object-cover rounded-lg">
+                            <div class="flex-1 min-w-0">
+                                <h4 class="font-medium text-sm truncate">${i.name}</h4>
+                                <p class="text-xs text-gray-500">Size: ${i.size} | Qty: ${i.quantity}</p>
+                            </div>
+                            <span class="font-medium text-sm">Rs. ${(i.price * i.quantity).toLocaleString()}</span>
+                        </div>
+                    `).join("")}
+                </div>
+                <div class="border-t border-gray-700 pt-4 space-y-3">
+                    <div class="flex justify-between text-sm">
+                        <span class="text-gray-400">Subtotal</span>
+                        <span>Rs. ${subtotal.toLocaleString()}</span>
+                    </div>
+                    <div class="flex justify-between text-sm">
+                        <span class="text-gray-400">Shipping</span>
+                        <span>${shipping === 0 ? 'FREE' : `Rs. ${shipping}`}</span>
+                    </div>
+                    <div class="flex justify-between font-bold text-lg pt-3 border-t border-gray-700">
+                        <span>Total</span>
+                        <span class="price-tag">Rs. ${total.toLocaleString()}</span>
+                    </div>
+                </div>
+            `;
+        }
+
+        // ============== ORDER CONFIRMATION ==============
+        function showOrderConfirmation(email, orderId) {
+            document.getElementById("order-email").textContent = email;
+            document.getElementById("order-id").textContent = `#RS${orderId}`;
+            document.getElementById("order-modal-overlay").classList.add("active");
+            document.getElementById("order-modal").classList.add("active");
+        }
+
+        function closeOrderModal() {
+            document.getElementById("order-modal-overlay").classList.remove("active");
+            document.getElementById("order-modal").classList.remove("active");
+        }
+
+        // ============== PAYMENT ==============
+        function initPaymentCards() {
+            document.querySelectorAll(".payment-card").forEach(card => {
+                card.addEventListener("click", function() {
+                    document.querySelectorAll(".payment-card").forEach(c => c.classList.remove("selected"));
+                    this.classList.add("selected");
+                });
+            });
+        }
+
+        // ============== BADGES ==============
+        function updateBadges() {
+            const cartBadge = document.getElementById("cart-badge");
+            const wishlistBadge = document.getElementById("wishlist-badge");
+            
+            const cartCount = cart.reduce((s, i) => s + i.quantity, 0);
+            if (cartCount > 0) {
+                cartBadge.textContent = cartCount;
+                cartBadge.classList.remove("hidden");
+            } else {
+                cartBadge.classList.add("hidden");
+            }
+
+            if (wishlist.length > 0) {
+                wishlistBadge.textContent = wishlist.length;
+                wishlistBadge.classList.remove("hidden");
+            } else {
+                wishlistBadge.classList.add("hidden");
+            }
+        }
+
+        // ============== TOAST ==============
+        function showToast(msg) {
+            const toast = document.getElementById("toast");
+            document.getElementById("toast-msg").textContent = msg;
+            toast.classList.add("show");
+            setTimeout(() => toast.classList.remove("show"), 2500);
+        }
+
+        // ============== FORMS ==============
+        function initForms() {
+            document.getElementById("login-form").addEventListener("submit", async e => {
+                e.preventDefault();
+                const email = e.target.email.value;
+                const password = e.target.password.value;
+                
+                try {
+                    const response = await fetch(`${API_URL}/login/`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        credentials: 'include',
+                        body: JSON.stringify({ email, password })
+                    });
+                    const data = await response.json();
+                    
+                    if (data.success) {
+                        isLoggedIn = true;
+                        currentUser = data.user;
+                        sessionStorage.setItem("rs_logged_in", "true");
+                        sessionStorage.setItem("rs_user", JSON.stringify(data.user));
+                        showToast("Login successful!");
+                        navigate("home");
+                        updateBadges();
+                    } else {
+                        showToast(data.message || "Invalid email or password");
+                    }
+                } catch (error) {
+                    console.error("Login error:", error);
+                    showToast("Error logging in. Please try again.");
+                }
+            });
+
+            document.getElementById("signup-form").addEventListener("submit", async e => {
+                e.preventDefault();
+                if (e.target.password.value !== e.target.confirmPassword.value) {
+                    showToast("Passwords don't match!");
+                    return;
+                }
+                const formData = {
+                    firstName: e.target.firstName.value,
+                    lastName: e.target.lastName.value,
+                    email: e.target.email.value,
+                    password: e.target.password.value
+                };
+                
+                try {
+                    const response = await fetch(`${API_URL}/signup/`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        credentials: 'include',
+                        body: JSON.stringify(formData)
+                    });
+                    const data = await response.json();
+                    
+                    if (data.success) {
+                        // Auto-login after signup
+                        const loginResponse = await fetch(`${API_URL}/login/`, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            credentials: 'include',
+                            body: JSON.stringify({ email: formData.email, password: formData.password })
+                        });
+                        const loginData = await loginResponse.json();
+                        
+                        if (loginData.success) {
+                            isLoggedIn = true;
+                            currentUser = loginData.user;
+                            sessionStorage.setItem("rs_logged_in", "true");
+                            sessionStorage.setItem("rs_user", JSON.stringify(loginData.user));
+                            showToast("Account created and logged in!");
+                            navigate("home");
+                        } else {
+                            showToast("Account created! Please login.");
+                            navigate("login");
+                        }
+                    } else {
+                        showToast(data.message || "Error creating account");
+                    }
+                } catch (error) {
+                    console.error("Signup error:", error);
+                    showToast("Error creating account. Please try again.");
+                }
+            });
+
+            document.getElementById("checkout-form").addEventListener("submit", async e => {
+                e.preventDefault();
+                if (cart.length === 0) {
+                    showToast("Cart is empty!");
+                    return;
+                }
+                
+                // Check stock before order
+                let stockError = false;
+                cart.forEach(item => {
+                    const p = products.find(pr => pr.id === item.id);
+                    if (!p || p.stock < item.quantity) stockError = true;
+                });
+                if (stockError) {
+                    showToast("Some items out of stock. Please update cart.");
+                    openCart();
+                    return;
+                }
+
+                const formData = {
+                    firstName: e.target.firstName.value,
+                    lastName: e.target.lastName.value,
+                    email: e.target.email.value,
+                    phone: e.target.phone.value,
+                    address: e.target.address.value,
+                    city: e.target.city.value,
+                    state: e.target.state.value,
+                    pincode: e.target.pincode.value,
+                    payment: document.querySelector('input[name="payment"]:checked').value
+                };
+                
+                await handleCheckout(formData, cart);
+            });
+
+            document.getElementById("contact-form").addEventListener("submit", async e => {
+                e.preventDefault();
+                
+                const formData = {
+                    name: e.target.name.value,
+                    email: e.target.email.value,
+                    subject: e.target.subject.value || "No Subject",
+                    message: e.target.message.value
+                };
+                
+                await handleContact(formData);
+                e.target.reset();
+            });
+
+            document.getElementById("admin-login-form").addEventListener("submit", async e => {
+                e.preventDefault();
+                const password = e.target.password.value;
+                
+                try {
+                    const response = await fetch(`${API_URL}/admin-login/`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        credentials: 'include',
+                        body: JSON.stringify({ password })
+                    });
+                    const data = await response.json();
+                    
+                    if (data.success) {
+                        isAdmin = true;
+                        sessionStorage.setItem("rs_admin", "true");
+                        showToast("Welcome Admin!");
+                        navigate("admin");
+                        updateAdminStats();
+                    } else {
+                        document.getElementById("admin-error").classList.remove("hidden");
+                        showToast(data.message || "Invalid admin password");
+                    }
+                } catch (error) {
+                    console.error("Admin login error:", error);
+                    showToast("Error logging in. Please try again.");
+                }
+            });
+
+            document.getElementById("product-form").addEventListener("submit", e => {
+                e.preventDefault();
+                saveProduct(e.target);
+            });
+        }
+
+        // ============== ADMIN PANEL ==============
+        function switchAdminTab(tab) {
+            document.querySelectorAll(".admin-tab").forEach(t => t.classList.remove("active"));
+            document.querySelector(`[data-tab="${tab}"]`).classList.add("active");
+            
+            document.querySelectorAll(".admin-tab-content").forEach(c => c.classList.add("hidden"));
+            document.getElementById(`tab-${tab}`).classList.remove("hidden");
+            
+            if (tab === "products") renderAdminProducts();
+            if (tab === "orders") renderAdminOrders();
+            if (tab === "messages") renderAdminMessages();
+        }
+
+        async function renderAdminProducts() {
+            if (!isAdmin) {
+                navigate("admin-login");
+                return;
+            }
+            
+            const tbody = document.getElementById("admin-products-table");
+            if (!tbody) return;
+            
+            try {
+                const response = await fetch(`${API_URL}/admin/products/`);
+                const data = await response.json();
+                
+                if (data.success && data.products) {
+                    const productsList = data.products;
+                    tbody.innerHTML = productsList.map(p => `
+                        <tr>
+                            <td><img src="${p.image}" alt="${p.name}" class="w-16 h-16 object-cover rounded-lg"></td>
+                            <td>
+                                <div class="font-medium">${p.name}</div>
+                                <div class="text-sm text-gray-500">ID: ${p.id}</div>
+                            </td>
+                            <td><span class="px-3 py-1 rounded-full bg-orange-500/10 text-orange-400 text-sm">${p.category}</span></td>
+                            <td>
+                                <div class="font-medium">Rs. ${p.price.toLocaleString()}</div>
+                                ${p.original_price ? `<div class="text-sm text-gray-500 line-through">Rs. ${p.original_price.toLocaleString()}</div>` : ""}
+                            </td>
+                            <td>
+                                <span class="${p.stock === 0 ? 'stock-out' : p.stock <= 5 ? 'stock-low' : 'stock-ok'} font-bold">${p.stock}</span>
+                                <div class="flex gap-1 mt-2">
+                                    <button onclick="updateStock(${p.id}, -1)" class="w-6 h-6 rounded bg-gray-700 hover:bg-gray-600 text-xs">-</button>
+                                    <button onclick="updateStock(${p.id}, 1)" class="w-6 h-6 rounded bg-gray-700 hover:bg-gray-600 text-xs">+</button>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="flex gap-2">
+                                    <button onclick="editProduct(${p.id})" class="btn-success btn-sm">Edit</button>
+                                    <button onclick="deleteProduct(${p.id})" class="btn-danger btn-sm">Delete</button>
+                                </div>
+                            </td>
+                        </tr>
+                    `).join("");
+                } else {
+                    tbody.innerHTML = '<tr><td colspan="6" class="text-center py-12 text-gray-500">No products found</td></tr>';
+                }
+            } catch (error) {
+                console.error("Error loading products:", error);
+                tbody.innerHTML = '<tr><td colspan="6" class="text-center py-12 text-red-500">Error loading products</td></tr>';
+            }
+
+            updateAdminStats();
+        }
+
+        async function renderAdminOrders() {
+            const tbody = document.getElementById("admin-orders-table");
+            if (!tbody) return;
+            
+            try {
+                const response = await fetch(`${API_URL}/admin/orders/`);
+                const data = await response.json();
+                
+                if (data.success && data.orders) {
+                    const ordersList = data.orders;
+                    if (ordersList.length === 0) {
+                        tbody.innerHTML = '<tr><td colspan="8" class="text-center py-12 text-gray-500">No orders yet</td></tr>';
+                        return;
+                    }
+                    
+                    tbody.innerHTML = ordersList.map(o => `
+                        <tr>
+                            <td><span class="font-mono">#${o.order_id}</span></td>
+                            <td>${o.customer_name}</td>
+                            <td>${o.email}</td>
+                            <td>${Array.isArray(o.items) ? o.items.length : 0} items</td>
+                            <td class="font-bold">Rs. ${o.total.toLocaleString()}</td>
+                            <td>
+                                <select onchange="updateOrderStatus('${o.order_id}', this.value)" class="bg-transparent border border-gray-700 rounded-lg px-3 py-1 text-sm">
+                                    <option value="pending" ${o.status === 'pending' ? 'selected' : ''}>Pending</option>
+                                    <option value="confirmed" ${o.status === 'confirmed' ? 'selected' : ''}>Confirmed</option>
+                                    <option value="shipped" ${o.status === 'shipped' ? 'selected' : ''}>Shipped</option>
+                                    <option value="delivered" ${o.status === 'delivered' ? 'selected' : ''}>Delivered</option>
+                                    <option value="cancelled" ${o.status === 'cancelled' ? 'selected' : ''}>Cancelled</option>
+                                </select>
+                            </td>
+                            <td class="text-sm">${new Date(o.created_at).toLocaleDateString()}</td>
+                            <td>
+                                <button onclick="viewOrderDetails('${o.order_id}')" class="btn-success btn-sm">View</button>
+                            </td>
+                        </tr>
+                    `).join("");
+                } else {
+                    tbody.innerHTML = '<tr><td colspan="8" class="text-center py-12 text-gray-500">No orders yet</td></tr>';
+                }
+            } catch (error) {
+                console.error("Error loading orders:", error);
+                tbody.innerHTML = '<tr><td colspan="8" class="text-center py-12 text-red-500">Error loading orders</td></tr>';
+            }
+        }
+
+        async function renderAdminMessages() {
+            const list = document.getElementById("admin-messages-list");
+            const noMessages = document.getElementById("no-messages");
+            if (!list) return;
+            
+            try {
+                const response = await fetch(`${API_URL}/admin/messages/`);
+                const data = await response.json();
+                
+                if (data.success && data.messages) {
+                    const messagesList = data.messages;
+                    if (messagesList.length === 0) {
+                        list.innerHTML = "";
+                        if (noMessages) noMessages.classList.remove("hidden");
+                        return;
+                    }
+                    
+                    if (noMessages) noMessages.classList.add("hidden");
+                    list.innerHTML = messagesList.map(m => `
+                        <div class="bg-gray-800/50 rounded-xl p-6 ${!m.is_read ? 'border-l-4 border-orange-500' : ''}">
+                            <div class="flex justify-between items-start mb-3">
+                                <div>
+                                    <h4 class="font-semibold">${m.name}</h4>
+                                    <p class="text-sm text-gray-400">${m.email}</p>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <span class="text-xs text-gray-500">${new Date(m.created_at).toLocaleDateString()}</span>
+                                    <button onclick="deleteMessage(${m.id})" class="text-gray-500 hover:text-red-400">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                                    </button>
+                                </div>
+                            </div>
+                            ${m.subject ? `<p class="text-sm text-orange-400 mb-2">${m.subject}</p>` : ""}
+                            <p class="text-gray-300">${m.message}</p>
+                        </div>
+                    `).join("");
+                } else {
+                    list.innerHTML = "";
+                    if (noMessages) noMessages.classList.remove("hidden");
+                }
+            } catch (error) {
+                console.error("Error loading messages:", error);
+                list.innerHTML = '<div class="text-center py-12 text-red-500">Error loading messages</div>';
+            }
+        }
+
+        async function updateOrderStatus(orderId, status) {
+            try {
+                const response = await fetch(`${API_URL}/admin/update-order/`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ order_id: orderId, status: status })
+                });
+                const data = await response.json();
+                if (data.success) {
+                    showToast(`Order #${orderId} status updated to ${status}`);
+                    renderAdminOrders();
+                    updateAdminStats();
+                } else {
+                    showToast("Error updating order status");
+                }
+            } catch (error) {
+                console.error("Error updating order:", error);
+                showToast("Error updating order status");
+            }
+        }
+
+        async function viewOrderDetails(orderId) {
+            try {
+                const response = await fetch(`${API_URL}/admin/orders/`);
+                const data = await response.json();
+                if (data.success && data.orders) {
+                    const order = data.orders.find(o => o.order_id === orderId);
+                    if (!order) {
+                        showToast("Order not found");
+                        return;
+                    }
+                    
+                    const itemsList = Array.isArray(order.items) ? order.items.map(i => `${i.name || 'Product'} (x${i.quantity || 1})`).join(', ') : 'N/A';
+                    alert(`Order Details:
+ID: #${order.order_id}
+Customer: ${order.customer_name}
+Email: ${order.email}
+Phone: ${order.phone}
+Address: ${order.address}
+Items: ${itemsList}
+Total: Rs. ${order.total}
+Payment: ${order.payment_method}
+Status: ${order.status}`);
+                }
+            } catch (error) {
+                console.error("Error loading order details:", error);
+                showToast("Error loading order details");
+            }
+        }
+
+        async function updateStock(id, delta) {
+            try {
+                const response = await fetch(`${API_URL}/admin/products/`);
+                const data = await response.json();
+                if (data.success && data.products) {
+                    const product = data.products.find(p => p.id === id);
+                    if (product) {
+                        const newStock = Math.max(0, product.stock + delta);
+                        const updateResponse = await fetch(`${API_URL}/admin/products/${id}/update/`, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({ ...product, stock: newStock })
+                        });
+                        const updateData = await updateResponse.json();
+                        if (updateData.success) {
+                            renderAdminProducts();
+                            renderShop();
+                            renderFeatured();
+                            showToast("Stock updated");
+                        }
+                    }
+                }
+            } catch (error) {
+                console.error("Error updating stock:", error);
+                showToast("Error updating stock");
+            }
+        }
+
+        async function deleteMessage(id) {
+            if (!confirm("Delete this message?")) return;
+            // Note: Backend doesn't have delete message endpoint yet, but we can mark it as read
+            showToast("Message deletion not implemented in backend yet");
+            renderAdminMessages();
+            updateAdminStats();
+        }
+
+        async function updateAdminStats() {
+            const statProducts = document.getElementById("stat-products");
+            const statOrders = document.getElementById("stat-orders");
+            const statRevenue = document.getElementById("stat-revenue");
+            const statMessages = document.getElementById("stat-messages");
+            const ordersCount = document.getElementById("orders-count");
+            const messagesCount = document.getElementById("messages-count");
+            
+            try {
+                // Fetch all data
+                const [productsRes, ordersRes, messagesRes] = await Promise.all([
+                    fetch(`${API_URL}/admin/products/`),
+                    fetch(`${API_URL}/admin/orders/`),
+                    fetch(`${API_URL}/admin/messages/`)
+                ]);
+                
+                const productsData = await productsRes.json();
+                const ordersData = await ordersRes.json();
+                const messagesData = await messagesRes.json();
+                
+                const productsList = productsData.success ? productsData.products : [];
+                const ordersList = ordersData.success ? ordersData.orders : [];
+                const messagesList = messagesData.success ? messagesData.messages : [];
+                
+                const activeProducts = productsList.filter(p => p.stock > 0).length;
+                const totalRevenue = ordersList.reduce((s, o) => s + (o.total || 0), 0);
+                const unreadMessages = messagesList.filter(m => !m.is_read).length;
+                
+                if (statProducts) statProducts.textContent = activeProducts;
+                if (statOrders) statOrders.textContent = ordersList.length;
+                if (statRevenue) statRevenue.textContent = "Rs. " + totalRevenue.toLocaleString();
+                if (statMessages) statMessages.textContent = messagesList.length;
+                if (ordersCount) ordersCount.textContent = ordersList.length;
+                if (messagesCount) messagesCount.textContent = unreadMessages;
+            } catch (error) {
+                console.error("Error updating stats:", error);
+            }
+        }
+
+        function openAddProductModal() {
+            document.getElementById("product-form-title").textContent = "ADD PRODUCT";
+            document.getElementById("product-form").reset();
+            document.querySelector('#product-form input[name="id"]').value = "";
+            document.querySelector('#product-form input[name="stock"]').value = "10";
+            document.getElementById("product-form-overlay").classList.add("active");
+            document.getElementById("product-form-modal").classList.add("active");
+        }
+
+        async function editProduct(id) {
+            try {
+                const response = await fetch(`${API_URL}/admin/products/`);
+                const data = await response.json();
+                if (data.success && data.products) {
+                    const p = data.products.find(x => x.id === id);
+                    if (!p) {
+                        showToast("Product not found");
+                        return;
+                    }
+                    
+                    document.getElementById("product-form-title").textContent = "EDIT PRODUCT";
+                    const form = document.getElementById("product-form");
+                    form.querySelector('[name="id"]').value = p.id;
+                    form.querySelector('[name="name"]').value = p.name;
+                    form.querySelector('[name="price"]').value = p.price;
+                    form.querySelector('[name="originalPrice"]').value = p.original_price || "";
+                    form.querySelector('[name="category"]').value = p.category;
+                    form.querySelector('[name="stock"]').value = p.stock || 0;
+                    form.querySelector('[name="image"]').value = p.image;
+                    form.querySelector('[name="description"]').value = p.description || "";
+                    form.querySelector('[name="sizes"]').value = (p.sizes || []).join(", ");
+                    form.querySelector('[name="colors"]').value = (p.colors || []).join(", ");
+                    form.querySelector('[name="featured"]').checked = p.featured || false;
+                    
+                    document.getElementById("product-form-overlay").classList.add("active");
+                    document.getElementById("product-form-modal").classList.add("active");
+                }
+            } catch (error) {
+                console.error("Error loading product:", error);
+                showToast("Error loading product");
+            }
+
+
+        }
+
+        function closeProductFormModal() {
+            document.getElementById("product-form-overlay").classList.remove("active");
+            document.getElementById("product-form-modal").classList.remove("active");
+        }
+
+        async function saveProduct(form) {
+            const id = form.querySelector('[name="id"]').value;
+            const productData = {
+                name: form.querySelector('[name="name"]').value,
+                price: parseInt(form.querySelector('[name="price"]').value),
+                originalPrice: parseInt(form.querySelector('[name="originalPrice"]').value) || null,
+                category: form.querySelector('[name="category"]').value,
+                stock: parseInt(form.querySelector('[name="stock"]').value) || 0,
+                image: form.querySelector('[name="image"]').value,
+                description: form.querySelector('[name="description"]').value || '',
+                sizes: form.querySelector('[name="sizes"]').value.split(",").map(s => parseInt(s.trim())).filter(s => s),
+                colors: form.querySelector('[name="colors"]').value.split(",").map(s => s.trim()).filter(s => s),
+                featured: form.querySelector('[name="featured"]').checked,
+                rating: 4.5,
+                reviews: 0
+            };
+
+            try {
+                let response;
+                if (id) {
+                    // Update existing product
+                    response = await fetch(`${API_URL}/admin/products/${id}/update/`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(productData)
+                    });
+                } else {
+                    // Add new product
+                    response = await fetch(`${API_URL}/admin/products/add/`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(productData)
+                    });
+                }
+                
+                const data = await response.json();
+                if (data.success) {
+                    closeProductFormModal();
+                    renderAdminProducts();
+                    renderFeatured();
+                    renderShop();
+                    showToast(id ? "Product updated!" : "Product added!");
+                } else {
+                    showToast(data.message || "Error saving product");
+                }
+            } catch (error) {
+                console.error("Error saving product:", error);
+                showToast("Error saving product");
+            }
+        }
+
+        async function deleteProduct(id) {
+            if (!confirm("Are you sure you want to delete this product?")) return;
+            
+            try {
+                const response = await fetch(`${API_URL}/admin/products/${id}/delete/`, {
+                    method: 'DELETE',
+                    headers: { 'Content-Type': 'application/json' }
+                });
+                const data = await response.json();
+                if (data.success) {
+                    renderAdminProducts();
+                    renderFeatured();
+                    renderShop();
+                    showToast("Product deleted!");
+                } else {
+                    showToast(data.message || "Error deleting product");
+                }
+            } catch (error) {
+                console.error("Error deleting product:", error);
+                showToast("Error deleting product");
+            }
+        }
+
+        function logoutAdmin() {
+            isAdmin = false;
+            sessionStorage.removeItem("rs_admin");
+            showToast("Admin logged out successfully!");
+            navigate("home");
+        }
+        
+        function logoutUser() {
+            isLoggedIn = false;
+            currentUser = null;
+            cart = [];
+            saveCart();
+            sessionStorage.removeItem("rs_logged_in");
+            sessionStorage.removeItem("rs_user");
+            updateBadges();
+            showToast("Logged out successfully!");
+            navigate("home");
+        }
+
+        // ============== NAVBAR SCROLL ==============
+        function initNavbar() {
+            window.addEventListener("scroll", () => {
+                document.querySelector(".navbar").classList.toggle("scrolled", window.scrollY > 50);
+            });
+        }
+    </script>
+</body>
+</html>
